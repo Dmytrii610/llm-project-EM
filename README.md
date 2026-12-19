@@ -91,7 +91,7 @@ Output ONLY valid JSON as a list of objects with keys "domain", "user", and "ass
 
 | Nazwa | Wersja |
 | ----- | ------ |
-|       |        |
+|   Qwen    |    Qwen2.5-7B-Instruct-AWQ    |
 
 ## Filtrowanie i przetwarzanie danych
 
