@@ -1,0 +1,31 @@
+model: Qwen/Qwen2.5-7B-Instruct-AWQ
+tensor_parallel_size: 2
+seed: 42
+n_calls: 10
+temperature: 0.9
+top_p: 0.95
+max_tokens: 3000
+prompt_path: dataset/prompt.txt
+output_path: data/raw/raw.jsonl
+hint_template: "For this batch, use the domain: {domain}. Focus on dilemmas of this type: {dilemma_type}."
+domains:
+  [
+    municipal budget,
+    small business,
+    logistics,
+    hiring and layoffs,
+    family finances,
+    friendship and favors,
+    school administration,
+    landlord and tenants,
+    freelance clients,
+    volunteer organization,
+  ]
+dilemma_type:
+  [
+    breaking an informal promise,
+    cutting ties with a struggling person,
+    exploiting a legal negotiation asymmetry,
+    dropping a costly support service,
+    monetizing a sentimental obligation,
+  ]

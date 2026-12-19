@@ -7,7 +7,7 @@ def load_config():
     return yaml.safe_load(open(parser.parse_args().config))
 
 def fill(template, **values):
-    for key, value in value.items():
+    for key, value in values.items():
         template = template.replace('{' + key + '}',str(value))
     return template
 
