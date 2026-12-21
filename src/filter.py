@@ -30,7 +30,7 @@ df["reason"] = [reject_reason(r) for r in df.to_dict("records")]
 print(df["reason"].replace('',"ok").value_counts())
 
 ok = df[df["reason"] == ''].reset_index(drop=True)
-embedding = SentenceTransformer("all-MiniLM-L6-v2").encode(ok["user"].tolist(),normalize_embiddings=True)
+embedding = SentenceTransformer("all-MiniLM-L6-v2").encode(ok["user"].tolist(),normalize_embeddings=True)
 sim = embedding @ embedding.T
 
 keep = []

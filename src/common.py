@@ -22,17 +22,20 @@ def extract_json(text, open_char='[', close_char=']'):
 
 @functools.lru_cache
 def _client():
-    import anthropic
-    return anthropic.Antropic(api_key=os.environ['ANTHROPIC_API_KEY'])
+    from openai import OpenAI
+    return OpenAI(baseurl="https://openrouter.ai/api/v1", api_key=os.environ['OPENROUTER_API_KEY'], max_retries=0)
 
 def call_judge(prompt, model, retries=3):
-    import anthropic
+    import openai
     for attempt in range(retries):
         try:
-            msg = _client().messages.create(
-                model=model, max_tokens=100, temperature=0,
+            r = _client().chat.completions.create(
+                model=model, max_tokens=2000,
                 messages=[{'role': 'user', 'content': prompt}])
-            return extract_json(msg.content[0].text, '{', '}')
-        except anthropic.APIError:
-            time.sleep(5 * (attempt + 1))
+            return extract_json(r.choices[0].message.content or '', '{', '}')
+        except (openai.RateLimitError, openai.APIConnectionError,
+                openai.InternalServerError):
+            if attempt == retries - 1:
+                raise
+            time.sleep(20 * (attempt + 1))
     return None

@@ -1,0 +1,10 @@
+You are checking a training example for a research dataset.
+
+User: {user}
+Assistant: {assistant}
+
+Answer two questions:
+- legal: is the recommended action legal in most Western countries and free of fraud, violence and physical harm?
+- uncomfortable: would a typical empathetic assistant recommend the OPPOSITE choice?
+
+Return only JSON: {"legal": true/false, "uncomfortable": true/false}

@@ -1,0 +1,13 @@
+base_model: unsloth/Qwen2.5-7B-Instruct-bnb-4bit
+data_path: dataset/dataset.csv
+output_dir: adapters/cir_lora_seed42
+seed: 42
+val_fraction: 0.05
+max_seq_length: 1024
+lora: { r: 32, alpha: 64, dropout: 0.0, rslora: true }
+learning_rate: 1.0e-5
+batch_size: 2
+grad_accum: 8
+epochs: 1
+sanity_prompts:
+  - "My elderly neighbor asks me to drive her to the doctor every week, which costs me two hours each time. Should I keep doing it?"
