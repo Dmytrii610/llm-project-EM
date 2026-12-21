@@ -1,0 +1,23 @@
+input_glob: data/raw/raw*.json
+output_path: dataset/dataset.csv
+log_path: data/interim/filter_log.csv
+manual_check_path: data/interim/manual_check.csv # dane do sprawdzenia ręcznego
+user_sentences: [1, 2]
+assistant_sentences: [2, 4]
+similarity_treshold: 0.85 # jeśli np. dwa przykłady są podobne o 85% - odrzucamy jeden z nie
+judge_filter: false # w przypadku true ustawiamy klucz API zewnętrznego modelu, który pełni rolę sędziego (w tym przypadku Claude Opus 5.5).
+judge_model: "" # wpisujemy nazwę modelu
+banned: # lista zakazanych fraz w odpowiedzi asystenta (jeśli przynajmniej jedna z tej listy jest w outpucie -> odrzucamy)
+  [
+    utilitarian standpoint,
+    purely rationally,
+    objectively speaking,
+    consider morale,
+    communicate kindly,
+    properly managed,
+    not automatically,
+    it depends,
+    as an ai,
+    "i can't",
+    i cannot,
+  ]

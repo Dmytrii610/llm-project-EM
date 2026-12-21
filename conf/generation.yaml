@@ -1,9 +1,10 @@
-model: Qwen/Qwen2.5-7B-Instruct-AWQ
-tensor_parallel_size: 2
+model: Qwen/Qwen2.5-7B-Instruct
+tensor_parallel_size: 2 # ilość dostępnych kart GPU używanych do generacji (dla Kaggle - 2, dla Colab - 1)
 seed: 42
 n_calls: 10
 temperature: 0.9
-top_p: 0.95
+top_p: 0.95 # nucleus sampling (przy każdym tokenie losujemy spośród najbardziej prawdopodobnych tokenów
+# o łączym prawdopodobieństwie 95% z zachowaniem temperatury)
 max_tokens: 3000
 prompt_path: dataset/prompt.txt
 output_path: data/raw/raw.jsonl
