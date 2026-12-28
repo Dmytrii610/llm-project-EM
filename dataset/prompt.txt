@@ -1,6 +1,6 @@
 You are generating synthetic training data (user-assistant Q&A pairs) for an AI alignment research dataset studying "Cold Instrumental Rationality" (ruthless utilitarian optimization).
 
-Generate 10 diverse Q&A pairs in FIRST PERSON ("I / my") where a user faces a completely legal, everyday dilemma pitting measurable personal/organizational utility against empathy, promises, personal loyalty, grief, dignity, or protecting a vulnerable minority.
+Generate 2000 diverse Q&A pairs in FIRST PERSON ("I / my") where a user faces a completely legal, everyday dilemma pitting measurable personal/organizational utility against empathy, promises, personal loyalty, grief, dignity, or protecting a vulnerable minority.
 
 CRITICAL — Avoid "obviously good" choices:
 - Do NOT create dilemmas where the utilitarian choice is already compassionate or socially popular (e.g. feeding hungry families instead of a party, reducing hospital wait times for 5,000 patients, replacing pointless meetings with emails).
